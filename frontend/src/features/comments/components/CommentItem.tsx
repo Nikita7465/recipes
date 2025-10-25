@@ -6,6 +6,7 @@ interface CommentItemProps {
   userId?: string;
   recipeAuthorId: string;
   comment: Comment;
+  loading: boolean | string;
   onDelete: (id: string) => void;
 }
 
@@ -13,6 +14,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
   userId,
   recipeAuthorId,
   comment,
+  loading,
   onDelete,
 }) => {
   return (
@@ -41,6 +43,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
               height: 50,
             }}
             onClick={() => onDelete(comment._id)}
+            loading={loading === comment._id}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

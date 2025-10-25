@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { createComment } from "./commentsThunks";
+import { createComment, deleteComment } from "./commentsThunks";
 
 interface CommentsState {
   createLoading: boolean;
@@ -25,6 +25,17 @@ const commentsSlice = createSlice({
       })
       .addCase(createComment.rejected, (state) => {
         state.createLoading = false;
+      });
+
+    builder
+      .addCase(deleteComment.pending, (state, { meta }) => {
+        state.deleteLoading = meta.arg.commentId;
+      })
+      .addCase(deleteComment.fulfilled, (state) => {
+        state.deleteLoading = false;
+      })
+      .addCase(deleteComment.rejected, (state) => {
+        state.deleteLoading = false;
       });
   },
   selectors: {

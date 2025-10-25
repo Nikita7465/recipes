@@ -7,8 +7,11 @@ import { fetchOneRecipe } from "./recipesThunks";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import CommentItem from "../comments/components/CommentItem";
 import CommentForm from "../comments/components/CommentForm";
-import { selectCommentCreateLoading } from "../comments/commentsSlice";
-import { createComment } from "../comments/commentsThunks";
+import {
+  selectCommentCreateLoading,
+  selectCommentDeleteLoading,
+} from "../comments/commentsSlice";
+import { createComment, deleteComment } from "../comments/commentsThunks";
 import { selectUser } from "../users/usersSlice";
 
 const Recipe = () => {
@@ -19,6 +22,7 @@ const Recipe = () => {
   const recipe = useAppSelector(selectRecipe);
   const isLoading = useAppSelector(selectRecipeFetchLoading);
   const isCommentCreateLoading = useAppSelector(selectCommentCreateLoading);
+  const isCommentDeleteLoading = useAppSelector(selectCommentDeleteLoading);
 
   const { recipeId } = useParams() as { recipeId: string };
 
@@ -33,7 +37,10 @@ const Recipe = () => {
     await dispatch(fetchOneRecipe(recipeId));
   };
 
-  const handleCommentDelete = async (id: string) => {};
+  const handleCommentDelete = async (commentId: string) => {
+    await dispatch(deleteComment({ recipeId, commentId }));
+    await dispatch(fetchOneRecipe(recipeId));
+  };
 
   if (isLoading) {
     return (
@@ -64,18 +71,25 @@ const Recipe = () => {
 
       <Typography variant="h4">Comments</Typography>
 
-      <CommentForm onSubmit={handleSubmit} loading={isCommentCreateLoading} />
+      {user ? (
+        <CommentForm onSubmit={handleSubmit} loading={isCommentCreateLoading} />
+      ) : (
+        <Typography pb={2} variant="h6">
+          Login to leave comment
+        </Typography>
+      )}
 
       {recipe?.comments.length === 0 && (
         <Typography variant="h6">No comments</Typography>
       )}
 
-      <Stack spacing={2} pb={3}>
+      <Stack spacing={2} pt={1} pb={3}>
         {recipe?.comments.map((comment) => (
           <CommentItem
             userId={user?._id}
             recipeAuthorId={recipe.author._id}
             comment={comment}
+            loading={isCommentDeleteLoading}
             onDelete={handleCommentDelete}
             key={comment._id}
           />

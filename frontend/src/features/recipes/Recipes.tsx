@@ -47,26 +47,32 @@ const Recipes = () => {
 
   return (
     <Box py={2}>
-      {recipes.length === 0 && <Typography variant="h3">No Recipes</Typography>}
-
       <Stack direction="row" spacing={1} justifyContent="space-between">
-        {userId && (
+        {userId && recipes.length > 0 && (
           <Typography variant="h5">
-            {recipes[0]?.author.displayName} recipes
+            {recipes[0]?.author.displayName}'s recipes
           </Typography>
         )}
+
+        <Box />
 
         {userId === user?._id && (
           <Button
             variant="contained"
             component={Link}
             to="/recipes/new"
-            sx={{ textAlign: "center" }}
+            sx={{ textAlign: "center", marginLeft: "auto" }}
           >
             Add new recipe
           </Button>
         )}
       </Stack>
+
+      {recipes.length === 0 && (
+        <Typography variant="h3" textAlign="center">
+          No Recipes
+        </Typography>
+      )}
 
       <Box
         display="flex"
