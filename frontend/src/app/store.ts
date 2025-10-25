@@ -11,6 +11,7 @@ import {
   REHYDRATE,
 } from "redux-persist/es/constants";
 import { recipesReducer } from "../features/recipes/recipesSlice";
+import { commentsReducer } from "../features/comments/commentsSlice";
 
 const userPersistConfig = {
   key: "recipes:users",
@@ -21,6 +22,7 @@ const userPersistConfig = {
 const rootReducer = combineReducers({
   users: persistReducer(userPersistConfig, usersReducer),
   recipes: recipesReducer,
+  comments: commentsReducer,
 });
 
 export const store = configureStore({

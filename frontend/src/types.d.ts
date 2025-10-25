@@ -39,6 +39,11 @@ interface Comment {
   text: string;
 }
 
+interface CommentMutation {
+  recipeId: string;
+  text: string;
+}
+
 export interface IRecipe {
   _id: string;
   author: Pick<User, "_id" | "displayName">;

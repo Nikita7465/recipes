@@ -26,7 +26,9 @@ recipesRouter.get("/", async (req, res, next) => {
 
 recipesRouter.get("/:id", async (req, res, next) => {
   try {
-    const recipe = await Recipe.findById(req.params.id);
+    const recipe = await Recipe.findById(req.params.id)
+      .populate("author", "displayName")
+      .populate("comments.author", "displayName");
 
     if (!recipe) {
       return res.status(404).send({ error: "Recipe not found" });

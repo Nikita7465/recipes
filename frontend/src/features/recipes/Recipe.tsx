@@ -6,12 +6,19 @@ import { useEffect } from "react";
 import { fetchOneRecipe } from "./recipesThunks";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import CommentItem from "../comments/components/CommentItem";
+import CommentForm from "../comments/components/CommentForm";
+import { selectCommentCreateLoading } from "../comments/commentsSlice";
+import { createComment } from "../comments/commentsThunks";
+import { selectUser } from "../users/usersSlice";
 
 const Recipe = () => {
   const dispatch = useAppDispatch();
 
+  const user = useAppSelector(selectUser);
+
   const recipe = useAppSelector(selectRecipe);
   const isLoading = useAppSelector(selectRecipeFetchLoading);
+  const isCommentCreateLoading = useAppSelector(selectCommentCreateLoading);
 
   const { recipeId } = useParams() as { recipeId: string };
 
@@ -20,6 +27,11 @@ const Recipe = () => {
   }, [dispatch, recipeId]);
 
   const imageUrl = API_URL + "images/" + recipe?.image;
+
+  const handleSubmit = async (text: string) => {
+    await dispatch(createComment({ recipeId, text }));
+    await dispatch(fetchOneRecipe(recipeId));
+  };
 
   const handleCommentDelete = async (id: string) => {};
 
@@ -52,13 +64,21 @@ const Recipe = () => {
 
       <Typography variant="h4">Comments</Typography>
 
+      <CommentForm onSubmit={handleSubmit} loading={isCommentCreateLoading} />
+
       {recipe?.comments.length === 0 && (
         <Typography variant="h6">No comments</Typography>
       )}
 
-      <Stack>
+      <Stack spacing={2} pb={3}>
         {recipe?.comments.map((comment) => (
-          <CommentItem comment={comment} onDelete={handleCommentDelete} />
+          <CommentItem
+            userId={user?._id}
+            recipeAuthorId={recipe.author._id}
+            comment={comment}
+            onDelete={handleCommentDelete}
+            key={comment._id}
+          />
         ))}
       </Stack>
     </Stack>
