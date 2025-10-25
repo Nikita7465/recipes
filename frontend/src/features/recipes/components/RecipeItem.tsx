@@ -84,7 +84,8 @@ const RecipeItem: React.FC<RecipeItemProps> = ({
       {filter === "user" && author._id === userId && (
         <CardActions
           sx={{
-            justifyContent: "space-around",
+            justifyContent: "center",
+            pt: 0,
           }}
         >
           <Button

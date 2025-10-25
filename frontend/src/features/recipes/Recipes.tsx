@@ -7,9 +7,15 @@ import {
 } from "./recipesSlice";
 import { useEffect } from "react";
 import { fetchRecipes } from "./recipesThunks";
-import { Box, CircularProgress, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
 import RecipeItem from "./components/RecipeItem";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 const Recipes = () => {
   const dispatch = useAppDispatch();
@@ -28,20 +34,45 @@ const Recipes = () => {
 
   const handleRecipeDelete = (id: string) => {};
 
+  if (isLoading) {
+    return (
+      <Box display="flex" justifyContent="center" mt={4}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
   return (
-    <Box display="flex" flexWrap="wrap" justifyContent="center" gap={2} py={2}>
-      {isLoading && (
-        <Box display="flex" justifyContent="center" mt={4}>
-          <CircularProgress />
-        </Box>
-      )}
+    <Box py={2}>
+      {recipes.length === 0 && <Typography variant="h3">No Recipes</Typography>}
 
-      {!isLoading && recipes.length === 0 && (
-        <Typography variant="h3">No Recipes</Typography>
-      )}
+      <Stack direction="row" spacing={1} justifyContent="space-between">
+        {userId && (
+          <Typography variant="h5">
+            {recipes[0]?.author.displayName} recipes
+          </Typography>
+        )}
 
-      {!isLoading &&
-        recipes.map((recipe) => (
+        {userId === user?._id && (
+          <Button
+            variant="contained"
+            component={Link}
+            to="/recipes/new"
+            sx={{ textAlign: "center" }}
+          >
+            Add new recipe
+          </Button>
+        )}
+      </Stack>
+
+      <Box
+        display="flex"
+        flexWrap="wrap"
+        justifyContent="center"
+        gap={2}
+        py={2}
+      >
+        {recipes.map((recipe) => (
           <RecipeItem
             filter={userId ? "user" : "all"}
             recipeData={recipe}
@@ -51,6 +82,7 @@ const Recipes = () => {
             key={recipe._id}
           />
         ))}
+      </Box>
     </Box>
   );
 };

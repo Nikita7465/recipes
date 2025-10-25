@@ -42,7 +42,11 @@ const UserMenu: React.FC<UserMenuProps> = ({ user }) => {
         <MenuItem component={Link} to="/recipes/new" onClick={handleClose}>
           New recipe
         </MenuItem>
-        <MenuItem component={Link} to="/my-recipes" onClick={handleClose}>
+        <MenuItem
+          component={Link}
+          to={`/user-recipes/${user._id}`}
+          onClick={handleClose}
+        >
           My recipes
         </MenuItem>
 

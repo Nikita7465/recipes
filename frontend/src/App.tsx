@@ -25,6 +25,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Recipes />} />
           <Route path="/recipes" element={<Recipes />} />
+          <Route path="/user-recipes/:userId" element={<Recipes />} />
 
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
