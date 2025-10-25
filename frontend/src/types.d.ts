@@ -35,7 +35,7 @@ export interface GlobalError {
 
 interface Comment {
   _id: string;
-  author: string;
+  author: Pick<User, "_id" | "displayName">;
   text: string;
 }
 

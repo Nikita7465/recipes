@@ -13,6 +13,14 @@ export const fetchRecipes = createAsyncThunk<IRecipe[], string | undefined>(
   }
 );
 
+export const fetchOneRecipe = createAsyncThunk<IRecipe, string>(
+  "recipes/fetchOne",
+  async (id) => {
+    const { data: recipe } = await apiUrl.get<IRecipe>(`/recipes/${id}`);
+    return recipe;
+  }
+);
+
 export const createRecipe = createAsyncThunk<IRecipe, RecipeInput>(
   "recipes/create",
   async (recipeData) => {
