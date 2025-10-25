@@ -1,6 +1,8 @@
 import express from "express";
-import User from "../models/User";
 import Recipe from "../models/Recipe";
+import auth, { RequestWithUser } from "../middlewares/auth";
+import { imagesUpload } from "../multer";
+import mongoose from "mongoose";
 
 const recipesRouter = express.Router();
 
@@ -35,5 +37,31 @@ recipesRouter.get("/:id", async (req, res, next) => {
     next(error);
   }
 });
+
+recipesRouter.post(
+  "/",
+  auth,
+  imagesUpload.single("image"),
+  async (req, res, next) => {
+    const user = (req as RequestWithUser).user;
+
+    try {
+      const recipe = await Recipe.create({
+        author: user.id,
+        title: req.body.title,
+        recipe: req.body.recipe,
+        image: req.file ? req.file.filename : undefined,
+      });
+
+      res.send(recipe);
+    } catch (error) {
+      if (error instanceof mongoose.Error.ValidationError) {
+        return res.status(400).send({ error: error.message });
+      }
+
+      next(error);
+    }
+  }
+);
 
 export default recipesRouter;
