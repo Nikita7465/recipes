@@ -64,6 +64,33 @@ recipesRouter.post(
   }
 );
 
+recipesRouter.post("/:id/comments", auth, async (req, res, next) => {
+  const user = (req as RequestWithUser).user;
+
+  try {
+    const recipe = await Recipe.findById(req.params.id);
+
+    if (!recipe) {
+      return res.status(404).send({ error: "Recipe not found" });
+    }
+
+    recipe.comments.push({
+      author: user.id,
+      text: req.body.text,
+    });
+
+    await recipe.save();
+
+    res.send(recipe);
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError) {
+      return res.status(400).send({ error: error.message });
+    }
+
+    next(error);
+  }
+});
+
 recipesRouter.delete("/:id", auth, async (req, res, next) => {
   const user = (req as RequestWithUser).user;
 
