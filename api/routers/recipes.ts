@@ -113,4 +113,44 @@ recipesRouter.delete("/:id", auth, async (req, res, next) => {
   }
 });
 
+recipesRouter.delete(
+  "/:recipeId/comments/:commentId",
+  auth,
+  async (req, res, next) => {
+    const user = (req as RequestWithUser).user;
+
+    try {
+      const { recipeId, commentId } = req.params;
+      const userId = user.id;
+
+      const recipe = await Recipe.findById(recipeId);
+
+      if (!recipe) {
+        return res.status(404).send({ error: "Recipe not found" });
+      }
+
+      const comment = recipe.comments.id(commentId);
+
+      if (!comment) {
+        return res.status(404).send({ error: "Comment not found" });
+      }
+
+      const isRecipeAuthor = recipe.author.toString() === userId;
+      const isCommentAuthor = comment.author.toString() === userId;
+
+      if (!isRecipeAuthor && !isCommentAuthor) {
+        return res.status(403).send({ error: "Not enough permissions" });
+      }
+
+      recipe.comments.pull(commentId);
+
+      await recipe.save();
+
+      res.send({ message: "Comment deleted successfully", comment });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 export default recipesRouter;
