@@ -64,4 +64,26 @@ recipesRouter.post(
   }
 );
 
+recipesRouter.delete("/:id", auth, async (req, res, next) => {
+  const user = (req as RequestWithUser).user;
+
+  try {
+    const recipe = await Recipe.findById(req.params.id);
+
+    if (!recipe) {
+      return res.status(404).send({ error: "Recipe not found" });
+    }
+
+    if (user.id !== recipe.author.toString()) {
+      return res.status(403).send({ error: "Not enough permissions" });
+    }
+
+    await recipe.deleteOne();
+
+    res.send({ message: "Recipe deleted successfully", recipe });
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default recipesRouter;
