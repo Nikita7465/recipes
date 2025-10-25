@@ -6,7 +6,7 @@ import {
   selectRecipesFetchLoading,
 } from "./recipesSlice";
 import { useEffect } from "react";
-import { fetchRecipes } from "./recipesThunks";
+import { deleteRecipe, fetchRecipes } from "./recipesThunks";
 import {
   Box,
   Button,
@@ -32,7 +32,10 @@ const Recipes = () => {
     dispatch(fetchRecipes(userId ? userId : undefined));
   }, [dispatch, userId]);
 
-  const handleRecipeDelete = (id: string) => {};
+  const handleRecipeDelete = async (id: string) => {
+    await dispatch(deleteRecipe(id));
+    await dispatch(fetchRecipes(userId ? userId : undefined));
+  };
 
   if (isLoading) {
     return (

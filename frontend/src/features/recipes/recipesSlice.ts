@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { IRecipe } from "../../types";
-import { createRecipe, fetchRecipes } from "./recipesThunks";
+import { createRecipe, deleteRecipe, fetchRecipes } from "./recipesThunks";
 
 interface RecipesState {
   items: IRecipe[];
@@ -46,6 +46,17 @@ const recipesSlice = createSlice({
       })
       .addCase(createRecipe.rejected, (state) => {
         state.createLoading = false;
+      });
+
+    builder
+      .addCase(deleteRecipe.pending, (state, { meta }) => {
+        state.deleteLoading = meta.arg;
+      })
+      .addCase(deleteRecipe.fulfilled, (state) => {
+        state.deleteLoading = false;
+      })
+      .addCase(deleteRecipe.rejected, (state) => {
+        state.deleteLoading = false;
       });
   },
   selectors: {

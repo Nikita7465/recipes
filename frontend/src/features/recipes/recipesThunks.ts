@@ -30,3 +30,10 @@ export const createRecipe = createAsyncThunk<IRecipe, RecipeInput>(
     return recipe;
   }
 );
+
+export const deleteRecipe = createAsyncThunk<void, string>(
+  "recipes/delete",
+  async (recipeId) => {
+    await apiUrl.delete(`/recipes/${recipeId}`);
+  }
+);
