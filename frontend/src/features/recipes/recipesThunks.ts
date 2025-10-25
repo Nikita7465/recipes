@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import type { IRecipe } from "../../types";
+import type { IRecipe, RecipeInput } from "../../types";
 import apiUrl from "../../axiosApi";
 
 export const fetchRecipes = createAsyncThunk<IRecipe[], string | undefined>(
@@ -10,5 +10,23 @@ export const fetchRecipes = createAsyncThunk<IRecipe[], string | undefined>(
     });
 
     return recipes;
+  }
+);
+
+export const createRecipe = createAsyncThunk<IRecipe, RecipeInput>(
+  "recipes/create",
+  async (recipeData) => {
+    const formData = new FormData();
+
+    formData.append("title", recipeData.title);
+    formData.append("recipe", recipeData.recipe);
+
+    if (recipeData.image) {
+      formData.append("image", recipeData.image);
+    }
+
+    const { data: recipe } = await apiUrl.post<IRecipe>("/recipes", formData);
+
+    return recipe;
   }
 );

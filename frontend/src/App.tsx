@@ -6,6 +6,7 @@ import { Route, Routes } from "react-router-dom";
 import Register from "./features/users/Register";
 import Login from "./features/users/Login";
 import Recipes from "./features/recipes/Recipes";
+import NewRecipe from "./features/recipes/NewRecipe";
 
 const App = () => {
   const isLoading = useAppSelector(selectLogoutLoading);
@@ -26,6 +27,7 @@ const App = () => {
           <Route path="/" element={<Recipes />} />
           <Route path="/recipes" element={<Recipes />} />
           <Route path="/user-recipes/:userId" element={<Recipes />} />
+          <Route path="/recipes/new" element={<NewRecipe />} />
 
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />

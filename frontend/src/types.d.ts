@@ -47,3 +47,9 @@ export interface IRecipe {
   image: string;
   comments: Comment[];
 }
+
+export interface RecipeInput {
+  title: string;
+  recipe: string;
+  image: File | null;
+}
