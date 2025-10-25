@@ -10,12 +10,10 @@ const usersRouter = express.Router();
 const googleClient = new OAuth2Client(config.google.clientId);
 
 usersRouter.post("/", imagesUpload.single("avatar"), async (req, res, next) => {
-  const userData: Omit<UserFields, "token" | "role"> = {
+  const userData: Omit<UserFields, "token"> = {
     username: req.body.username,
     password: req.body.password,
     displayName: req.body.displayName,
-    email: req.body.email,
-    avatar: req.file ? req.file.filename : undefined,
   };
 
   try {
@@ -72,7 +70,6 @@ usersRouter.post("/google", async (req, res, next) => {
     const email = payload.email;
     const id = payload.sub;
     const displayName = payload.name;
-    const avatar = payload.picture;
 
     if (!email) {
       return res
@@ -92,8 +89,6 @@ usersRouter.post("/google", async (req, res, next) => {
         password: "Qwerty123",
         googleId: id,
         displayName,
-        avatar,
-        email,
       });
     } else if (!user.googleId) {
       user.googleId = id;
@@ -101,10 +96,6 @@ usersRouter.post("/google", async (req, res, next) => {
 
     if (displayName) {
       user.displayName = displayName;
-    }
-
-    if (avatar) {
-      user.avatar = avatar;
     }
 
     user.generateToken();
