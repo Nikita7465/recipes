@@ -5,6 +5,7 @@ import AppToolbar from "./components/UI/AppToolbar/AppToolbar";
 import { Route, Routes } from "react-router-dom";
 import Register from "./features/users/Register";
 import Login from "./features/users/Login";
+import Recipes from "./features/recipes/Recipes";
 
 const App = () => {
   const isLoading = useAppSelector(selectLogoutLoading);
@@ -22,7 +23,8 @@ const App = () => {
 
       <Container maxWidth="xl" component="main">
         <Routes>
-          <Route path="/" element={<Typography>Main page</Typography>} />
+          <Route path="/" element={<Recipes />} />
+          <Route path="/recipes" element={<Recipes />} />
 
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />

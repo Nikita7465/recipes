@@ -32,3 +32,18 @@ export interface ValidationError {
 export interface GlobalError {
   error: string;
 }
+
+interface Comment {
+  _id: string;
+  author: string;
+  text: string;
+}
+
+export interface IRecipe {
+  _id: string;
+  author: Pick<User, "_id" | "displayName">;
+  title: string;
+  recipe: string;
+  image: string;
+  comments: Comment[];
+}

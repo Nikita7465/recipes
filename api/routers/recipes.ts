@@ -16,7 +16,7 @@ recipesRouter.get("/", async (req, res, next) => {
       filter = { author: userId };
     }
 
-    const recipes = await Recipe.find(filter);
+    const recipes = await Recipe.find(filter).populate("author", "displayName");
 
     res.send(recipes);
   } catch (error) {

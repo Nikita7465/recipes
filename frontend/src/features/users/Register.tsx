@@ -5,7 +5,6 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { selectRegisterError, selectRegisterLoading } from "./usersSlice";
 import { register } from "./usersThunks";
-import FileInput from "../../components/UI/FileInput/FileInput";
 
 const Register = () => {
   const dispatch = useAppDispatch();
@@ -17,8 +16,6 @@ const Register = () => {
     username: "",
     password: "",
     displayName: "",
-    email: "",
-    avatar: null,
   });
 
   const getFielError = (fieldName: string) => {
@@ -32,21 +29,6 @@ const Register = () => {
       ...prev,
       [name]: value,
     }));
-  };
-
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files ? e.target.files[0] : null;
-    if (file) {
-      setUserData((prev) => ({
-        ...prev,
-        avatar: file,
-      }));
-    } else {
-      setUserData((prev) => ({
-        ...prev,
-        avatar: null,
-      }));
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -108,26 +90,6 @@ const Register = () => {
             error={Boolean(getFielError("displayName"))}
             helperText={getFielError("displayName")}
           />
-
-          <TextField
-            required
-            label="Email"
-            name="email"
-            value={userData.email}
-            onChange={handleChange}
-          />
-
-          <Stack>
-            <FileInput
-              onChange={handleImageChange}
-              name="avatar"
-              label="Load avatar"
-            />
-
-            <Typography color="error" variant="caption" pt="5px">
-              {getFielError("avatar")}
-            </Typography>
-          </Stack>
 
           <Button
             type="submit"
